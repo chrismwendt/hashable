@@ -135,9 +135,15 @@ import Foreign.C.Types (CInt (..))
 #endif
 
 import GHC.Exts        (Int (..), sizeofByteArray#)
+#if __GLASGOW_HASKELL__ >= 915
+import GHC.Internal.Bignum.BigNat  (BigNat (..))
+import GHC.Internal.Bignum.Integer (Integer (..))
+import GHC.Internal.Bignum.Natural (Natural (..))
+#else
 import GHC.Num.BigNat  (BigNat (..))
 import GHC.Num.Integer (Integer (..))
 import GHC.Num.Natural (Natural (..))
+#endif
 
 
 import GHC.Float (castDoubleToWord64, castFloatToWord32)
